@@ -1,0 +1,43 @@
+{
+  "images": {
+    "val": 150,
+    "train": 850,
+    "test": 500
+  },
+  "boxes_per_class": {
+    "train": {
+      "mousebite": 1163,
+      "short": 874,
+      "spur": 970,
+      "spurious_copper": 851,
+      "pin_hole": 878,
+      "open": 1098
+    },
+    "val": {
+      "open": 185,
+      "short": 154,
+      "spur": 172,
+      "spurious_copper": 159,
+      "pin_hole": 153,
+      "mousebite": 216
+    },
+    "test": {
+      "open": 659,
+      "short": 478,
+      "mousebite": 586,
+      "spur": 483,
+      "spurious_copper": 464,
+      "pin_hole": 470
+    }
+  },
+  "total_boxes": {
+    "train": 5834,
+    "val": 1039,
+    "test": 3140
+  },
+  "negative_images": {
+    "train": 850,
+    "val": 0,
+    "test": 0
+  }
+}

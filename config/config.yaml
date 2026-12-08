@@ -1,0 +1,85 @@
+# PCB-Vision central configuration.
+# All paths are relative to the project root (the folder containing run.py)
+# and are resolved with pathlib, so they work on Windows and Linux alike.
+
+seed: 42
+
+dataset:
+  raw_dir: dataset/raw/DeepPCB/PCBData        # original DeepPCB data (never modified)
+  processed_dir: dataset/processed            # YOLO-format copy produced by dataset_converter.py
+  data_yaml: dataset/data.yaml
+  val_fraction: 0.15                          # fraction of the official trainval list held out for validation
+  image_size: 640                             # DeepPCB tiles are natively 640x640
+  # Add the defect-free template of every TRAIN image as a background (negative) image with an
+  # empty label file, so the detector also learns what a clean board looks like.
+  # Val and test templates are never added to training (they are used for threshold selection
+  # and for the defect-free PASS-rate test). Rebuild after changing: python run.py prepare --force
+  train_negatives: true
+
+# DeepPCB official type IDs (1..6) -> YOLO class index (0..5).
+# NOTE: DeepPCB's sixth class is "pin-hole". It is the closest equivalent of
+# the "missing hole" category used by other PCB datasets.
+classes:
+  - {id: 1, name: open,            display: "Open circuit"}
+  - {id: 2, name: short,           display: "Short circuit"}
+  - {id: 3, name: mousebite,       display: "Mouse bite"}
+  - {id: 4, name: spur,            display: "Spur"}
+  - {id: 5, name: spurious_copper, display: "Spurious copper"}
+  - {id: 6, name: pin_hole,        display: "Pin hole"}
+
+train:
+  model: yolov8n.pt          # ~6 MB COCO-pretrained nano weights (transfer learning)
+  epochs: 80
+  imgsz: 640                 # native resolution; defects are small (~18-170 px), so no downscaling
+  batch: 16                  # fits in ~4 GB VRAM with AMP; auto-halved on CUDA OOM
+  min_batch: 2
+  workers: 2                 # keep low on Windows (spawn-based dataloader workers)
+  patience: 20               # early stopping
+  optimizer: AdamW
+  lr0: 0.002
+  cosine_lr: true
+  amp: true                  # mixed precision on GPU
+  cache: false               # 'ram' speeds up training but costs ~1.2 GB RAM
+  device: auto               # auto -> GPU 0 if available else CPU
+  project: results/training
+  name: yolov8n_deeppcb
+  # Augmentation (Ultralytics hyper-parameters)
+  augment:
+    hsv_h: 0.0               # images are binarised greyscale: colour jitter is meaningless
+    hsv_s: 0.0
+    hsv_v: 0.2
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.3
+    fliplr: 0.5
+    flipud: 0.5              # PCBs have no canonical "up"
+    mosaic: 1.0
+    close_mosaic: 10
+    mixup: 0.0
+
+evaluate:
+  split: test
+  conf: 0.001                # low conf for mAP computation (standard practice)
+  iou: 0.6
+  # How the deployment confidence threshold is chosen on the VALIDATION split:
+  #   f1_x_pass_rate - maximise F1 on defective val boards x PASS rate on clean val templates (default)
+  #   f1             - maximise mean per-class F1 on defective boards only (ignores false FAILs)
+  threshold_objective: f1_x_pass_rate
+
+inference:
+  weights: models/best.pt
+  # 'auto' = use the value selected on the VALIDATION split by evaluate.py
+  # (results/reports/selected_threshold.json). Put a number here to override it.
+  conf: auto                 # confidence threshold (see evaluate.threshold_objective)
+  template_min_diff: auto    # template filter: min fraction of differing pixels inside a box
+  iou: 0.45                  # NMS IoU threshold
+
+resnet:
+  enabled: true              # included in `python run.py all`
+  patch_size: 112            # each box is cropped with context then resized to this
+  context: 1.3               # crop = box enlarged by this factor
+  include_defect_free: true  # adds a 7th class sampled from template (defect-free) images
+  epochs: 15
+  batch: 64
+  lr: 0.001
+  weights_out: models/resnet_classifier.pth

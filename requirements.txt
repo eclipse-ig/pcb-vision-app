@@ -1,0 +1,12 @@
+# Streamlit Community Cloud (CPU only). The CPU build of PyTorch is ~2 GB smaller than the CUDA build.
+# Versions match the ones the app was tested with; choose Python 3.12 in the app's advanced settings.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+ultralytics==8.4.221
+streamlit==1.65.0
+altair>=5
+numpy
+pandas
+PyYAML
+Pillow

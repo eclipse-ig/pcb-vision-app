@@ -1,0 +1,47 @@
+{
+  "rows": [
+    {
+      "Variant": "A. Baseline",
+      "Training data": "defective only",
+      "Threshold rule": "max mean F1",
+      "Threshold": 0.4,
+      "Precision": 0.9187386294724075,
+      "Recall": 0.964968152866242,
+      "F1": 0.9412861136999068,
+      "Missed defects (FN)": 110,
+      "False alarms (FP)": 268,
+      "Clean-board PASS rate": 0.764,
+      "Clean boards falsely FAIL": 118,
+      "mAP@0.5": 0.9699445766127647
+    },
+    {
+      "Variant": "B. + new threshold selection",
+      "Training data": "defective only",
+      "Threshold rule": "max F1 \u00d7 PASS rate",
+      "Threshold": 0.75,
+      "Precision": 0.9671964829218803,
+      "Recall": 0.910828025477707,
+      "F1": 0.9381663113006397,
+      "Missed defects (FN)": 280,
+      "False alarms (FP)": 97,
+      "Clean-board PASS rate": 0.926,
+      "Clean boards falsely FAIL": 37,
+      "mAP@0.5": 0.9699445766127647
+    },
+    {
+      "Variant": "C. + clean-board negatives (final)",
+      "Training data": "defective + 850 clean",
+      "Threshold rule": "max F1 \u00d7 PASS rate",
+      "Threshold": 0.5,
+      "Precision": 0.9389027431421446,
+      "Recall": 0.9592356687898089,
+      "F1": 0.9489603024574669,
+      "Missed defects (FN)": 128,
+      "False alarms (FP)": 196,
+      "Clean-board PASS rate": 0.882,
+      "Clean boards falsely FAIL": 59,
+      "mAP@0.5": 0.9643158389230311
+    }
+  ],
+  "note": "All variants are evaluated on the same 500 held-out test images and their 500 defect-free templates; thresholds are always chosen on the validation split. Precision/recall/F1 are at the deployed threshold without the template filter. mAP@0.5 does not depend on the threshold."
+}

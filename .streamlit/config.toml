@@ -1,0 +1,50 @@
+# PCB-Vision theme: a neutral base with one brand colour (PCB solder-mask green).
+# Light and dark variants are both defined, so users can switch in the app's settings menu.
+
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "13px"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+linkUnderline = false
+
+[theme.light]
+primaryColor = "#0B6E4F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6F4"
+textColor = "#17211C"
+borderColor = "#DCE4DF"
+linkColor = "#0B6E4F"
+codeBackgroundColor = "#F3F6F4"
+greenColor = "#1A7F4B"
+redColor = "#C2362B"
+orangeColor = "#B86A1F"
+blueColor = "#2F6690"
+grayColor = "#5F6E67"
+dataframeHeaderBackgroundColor = "#F3F6F4"
+chartCategoricalColors = ["#0B6E4F", "#C8762D", "#2F6690", "#8A6FB0", "#C2362B", "#D9A441", "#7A8A83"]
+
+[theme.dark]
+primaryColor = "#3DBA8A"
+backgroundColor = "#0F1513"
+secondaryBackgroundColor = "#18211D"
+textColor = "#E6EEEA"
+borderColor = "#2A3631"
+linkColor = "#3DBA8A"
+codeBackgroundColor = "#18211D"
+greenColor = "#3DBA8A"
+redColor = "#EF6B5E"
+dataframeHeaderBackgroundColor = "#18211D"
+chartCategoricalColors = ["#3DBA8A", "#E39A55", "#6FA8D6", "#B59BD9", "#EF6B5E", "#E8C46A", "#9AA9A2"]
+
+[server]
+maxUploadSize = 20
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
